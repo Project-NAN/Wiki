@@ -105,6 +105,20 @@ sequenceDiagram
     R-->>C: 201 { _id, ...doc }
 ```
 
+### Example
+
+```bash
+# Minimal (only required field)
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"display_name": "Sam"}'
+
+# Full payload
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"display_name": "John", "user_type": "business", "user_rating": 4, "status": "active"}'
+```
+
 ---
 
 ## GET /users/listusers — List All Users
@@ -119,6 +133,12 @@ sequenceDiagram
     R->>DB: find().toArray()
     DB-->>R: users[]
     R-->>C: 200 [{ user }, ...]
+```
+
+### Example
+
+```bash
+curl http://localhost:3000/users/listusers
 ```
 
 ---
@@ -141,6 +161,14 @@ sequenceDiagram
         R-->>C: 404 { error }
     end
 ```
+
+### Example
+
+```bash
+curl http://localhost:3000/users/<id>
+```
+
+> Replace `<id>` with the MongoDB ObjectId returned from the POST or GET responses.
 
 ---
 
@@ -166,6 +194,22 @@ sequenceDiagram
     end
 ```
 
+### Example
+
+```bash
+# Update status
+curl -X PATCH http://localhost:3000/users/<id> \
+  -H "Content-Type: application/json" \
+  -d '{"status": "banned"}'
+
+# Update multiple fields
+curl -X PATCH http://localhost:3000/users/<id> \
+  -H "Content-Type: application/json" \
+  -d '{"user_type": "trusted", "user_rating": 5}'
+```
+
+> Replace `<id>` with the MongoDB ObjectId returned from the POST or GET responses.
+
 ---
 
 ## DELETE /users/:id — Delete User
@@ -186,6 +230,14 @@ sequenceDiagram
         R-->>C: 404 { error }
     end
 ```
+
+### Example
+
+```bash
+curl -X DELETE http://localhost:3000/users/<id>
+```
+
+> Replace `<id>` with the MongoDB ObjectId returned from the POST or GET responses.
 
 ---
 
